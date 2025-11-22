@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>СУБД на Red-Black Tree</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="topbar">
+        <div>
+            <h1>СУБД (Red-Black Tree)</h1>
+        </div>
+        <div class="flex">
+            <div class="badge" id="dbSize">n = 0</div>
+            <div class="small muted" id="lastComp">Останні порівнянь: 0</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <div>
+                <label>Ключ (ціле число)</label>
+                <input id="keyInput" type="number" value="0" />
+                <label>Дані (рядок фіксованої довжини)</label>
+                <input id="dataInput" type="text" value="some_data" maxlength="64" />
+
+                <div class="row" style="margin-top:10px">
+                    <button id="btnInsert">Додати</button>
+                    <button id="btnEdit" class="alt">Редагувати</button>
+                    <button id="btnDelete" class="danger">Видалити</button>
+                </div>
+
+                <label style="margin-top:12px">Пошук за ключем</label>
+                <div style="display:flex;gap:8px;">
+                    <input id="searchKey" type="number" value="0" />
+                    <button id="btnSearch" class="success">Знайти</button>
+                </div>
+
+                <div class="controls" style="margin-top:12px">
+                    <button id="btnFill100" class="alt">Додати 100 випадкових</button>
+                    <button id="btnFill500" class="alt">Додати 500 випадкових</button>
+                    <button id="btnFill10000" class="alt">Заповнити 10000</button>
+                    <button id="btnClear" class="danger">Очистити</button>
+                </div>
+            </div>
+        </div>
+        <div>
+            <div class="card" style="margin-bottom:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div><strong>Записи</strong>
+                    </div>
+                    <div class="small muted">Поточна кількість: <span id="countSpan">0</span></div>
+                </div>
+                <div id="tableWrapper" style="max-height:320px;overflow:auto;margin-top:8px;">
+                    <table id="recordsTable">
+                        <thead>
+                            <tr>
+                                <th>Key</th>
+                                <th>Data</th>
+                                <th>Колір</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recordsBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div><strong>Логи дій</strong></div>
+                    <div class="small muted">Останні події</div>
+                </div>
+                <div id="log" class="log" style="margin-top:8px;"></div>
+            </div>
+        </div>
+    </div>
+    <script src="./App.js">
+    </script>
+</body>
+
+</html>
